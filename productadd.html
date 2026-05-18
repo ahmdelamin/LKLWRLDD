@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <title>Add Product — LKLWRLD</title>
+  <link rel="stylesheet" href="LKLWRLD.css"/>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="co-topbar">
+    <img class="co-logo" src="media/LKLWRLD.png" alt="LKLWRLD"/>
+    <a href="ManagerDash.html" class="bm-exit-link">
+      <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+    </a>
+  </div>
+  <div class="co-topbar-line"></div>  
+
+  <div class="form-wrap">
+
+    <form action="productadd.php" method="POST" enctype="multipart/form-data">
+
+     
+
+      <!-- CARD 1: Product Info -->
+      <div class="form-card">
+        <h3>01 — PRODUCT INFO</h3>
+
+        <div class="field-group">
+          <label class="field-label">PRODUCT NAME</label>
+          <input type="text" name="product_name" class="co-input" placeholder="e.g. Navy Stripe Boxy T-Shirt" required/>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">CATEGORY</label>
+          <div class="co-select-wrap">
+            <select name="category" class="co-input" style="padding-top:0;" required>
+              <option value="" disabled selected>Select a category</option>
+              <option value="Streetwear">Streetwear</option>
+              <option value="Summer Wear">Summer Wear</option>
+              <option value="Sport Wear">Sport Wear</option>
+              <option value="Old Money">Old Money</option>
+              <option value="Accessories">Accessories</option>
+              <option value="Footwear">Footwear</option>
+              <option value="Other">Other</option>
+            </select>
+            <span class="co-chevron">&#8964;</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">DESCRIPTION</label>
+          <textarea name="product_description" class="bm-textarea"
+            placeholder="Fabric, fit, sizing notes, care instructions..."
+            rows="5" required></textarea>
+        </div>
+
+        <div class="co-input-row">
+          <div class="field-group">
+            <label class="field-label">PRICE (EGP)</label>
+            <input type="number" name="product_price" class="co-input" placeholder="e.g. 950" min="0" step="0.01" required/>
+          </div>
+          <div class="field-group">
+            <label class="field-label">STOCK QUANTITY</label>
+            <input type="number" name="stock_quantity" class="co-input" placeholder="e.g. 50" min="0" required/>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 2: Sizes -->
+      <div class="form-card">
+        <h3>02 — AVAILABLE SIZES</h3>
+        <p style="font-size:12px; color:#999; margin-bottom:16px;">Select all sizes this product comes in.</p>
+
+        <div class="ap-sizes">
+          <label class="ap-size-chip">
+            <input type="checkbox" name="sizes[]" value="XS"/>
+            <span>XS</span>
+          </label>
+          <label class="ap-size-chip">
+            <input type="checkbox" name="sizes[]" value="S"/>
+            <span>S</span>
+          </label>
+          <label class="ap-size-chip">
+            <input type="checkbox" name="sizes[]" value="M"/>
+            <span>M</span>
+          </label>
+          <label class="ap-size-chip">
+            <input type="checkbox" name="sizes[]" value="L"/>
+            <span>L</span>
+          </label>
+          <label class="ap-size-chip">
+            <input type="checkbox" name="sizes[]" value="XL"/>
+            <span>XL</span>
+          </label>
+          <label class="ap-size-chip">
+            <input type="checkbox" name="sizes[]" value="2XL"/>
+            <span>2XL</span>
+          </label>
+          <label class="ap-size-chip">
+            <input type="checkbox" name="sizes[]" value="3XL"/>
+            <span>3XL</span>
+          </label>
+          <label class="ap-size-chip">
+            <input type="checkbox" name="sizes[]" value="OS"/>
+            <span>One Size</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- CARD 3: Product Images -->
+      <div class="form-card">
+        <h3>03 — PRODUCT IMAGES</h3>
+        <p class="ap-upload-note">First image is the main cover. Add up to 4 images.</p>
+
+        <div class="ap-image-grid">
+
+          <!-- Main image -->
+          <div class="ap-img-slot" id="slot-0">
+            <input type="file" name="images[]" accept="image/*" onchange="previewSlot(this, 0)"/>
+            <img class="slot-preview" src="" alt=""/>
+            <button type="button" class="ap-slot-remove" onclick="removeSlot(0)">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+            <i class="fa-solid fa-image"></i>
+            <span>Main Image</span>
+          </div>
+
+          <!-- Extra images -->
+          <div class="ap-img-slot" id="slot-1">
+            <input type="file" name="images[]" accept="image/*" onchange="previewSlot(this, 1)"/>
+            <img class="slot-preview" src="" alt=""/>
+            <button type="button" class="ap-slot-remove" onclick="removeSlot(1)">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+            <i class="fa-solid fa-plus"></i>
+            <span>Add Image</span>
+          </div>
+
+          <div class="ap-img-slot" id="slot-2">
+            <input type="file" name="images[]" accept="image/*" onchange="previewSlot(this, 2)"/>
+            <img class="slot-preview" src="" alt=""/>
+            <button type="button" class="ap-slot-remove" onclick="removeSlot(2)">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+            <i class="fa-solid fa-plus"></i>
+            <span>Add Image</span>
+          </div>
+
+          <div class="ap-img-slot" id="slot-3">
+            <input type="file" name="images[]" accept="image/*" onchange="previewSlot(this, 3)"/>
+            <img class="slot-preview" src="" alt=""/>
+            <button type="button" class="ap-slot-remove" onclick="removeSlot(3)">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+            <i class="fa-solid fa-plus"></i>
+            <span>Add Image</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- BUTTONS -->
+      <div class="btn-row">
+        <button type="submit" class="btn-save">PUBLISH PRODUCT</button>
+        <a href="BM_Dashboard.html" class="btn-cancel">Cancel</a>
+      </div>
+
+    </form>
+
+    <!-- WHAT HAPPENS NEXT -->
+    <div class="bm-steps">
+      <p class="bm-steps-label">WHAT HAPPENS NEXT</p>
+      <div class="bm-steps-row">
+        <div class="bm-step">
+          <span class="bm-step-num">01</span>
+          <span class="bm-step-text">Product saved to database</span>
+        </div>
+        <span class="bm-step-arrow">→</span>
+        <div class="bm-step">
+          <span class="bm-step-num">02</span>
+          <span class="bm-step-text">Appears in the brand showroom</span>
+        </div>
+        <span class="bm-step-arrow">→</span>
+        <div class="bm-step">
+          <span class="bm-step-num">03</span>
+          <span class="bm-step-text">Customers can add it to cart</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+ 
+
+</body>
+</html>

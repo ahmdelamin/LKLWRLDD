@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <title>Edit Brand — LKLWRLD</title>
+  <link rel="stylesheet" href="LKLWRLD.css"/>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="co-topbar">
+    <img class="co-logo" src="media/LKLWRLD.png" alt="LKLWRLD"/>
+    <a href="BM_Dashboard.html" class="bm-exit-link">
+      <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+    </a>
+  </div>
+  <div class="co-topbar-line"></div>
+
+  <div class="form-wrap">
+
+    <form action="EditBrand.php" method="POST" enctype="multipart/form-data">
+
+      <!-- CARD 0: Select Brand -->
+      <div class="form-card">
+        <h3>00 — SELECT BRAND</h3>
+        <div class="field-group">
+          <label class="field-label">YOUR BRANDS</label>
+          <div class="co-select-wrap">
+            <select name="brand_id" class="co-input" style="padding-top:0;" required>
+              <option value="" disabled selected>Select the brand you want to edit</option>
+              <!-- PHP will fill these options -->
+              <option value="1">Brand One</option>
+              <option value="2">Brand Two</option>
+            </select>
+            <span class="co-chevron">&#8964;</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 1: Brand Identity -->
+      <div class="form-card">
+        <h3>01 — BRAND IDENTITY</h3>
+
+        <div class="field-group">
+          <label class="field-label">BRAND NAME</label>
+          <input type="text" name="brand_name" class="co-input" placeholder="e.g. WAHM" required/>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">CATEGORY</label>
+          <div class="co-select-wrap">
+            <select name="category" class="co-input" style="padding-top:0;" required>
+              <option value="" disabled selected>Select a category</option>
+              <option value="Streetwear">Streetwear</option>
+              <option value="Summer Wear">Summer Wear</option>
+              <option value="Sport Wear">Sport Wear</option>
+              <option value="Old Money">Old Money</option>
+              <option value="Accessories">Accessories</option>
+              <option value="Footwear">Footwear</option>
+              <option value="Other">Other</option>
+            </select>
+            <span class="co-chevron">&#8964;</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">DESCRIPTION</label>
+          <textarea name="description" class="bm-textarea"
+            placeholder="What makes this brand stand out?"
+            rows="4" required></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">WEBSITE / SOCIAL LINK (OPTIONAL)</label>
+          <input type="url" name="website" class="co-input" placeholder="https://..."/>
+        </div>
+      </div>
+
+      <!-- CARD 2: Brand Logo -->
+      <div class="form-card">
+        <h3>02 — BRAND LOGO</h3>
+        <p style="font-size:12px; color:#999; margin-bottom:14px;">
+          Leave empty to keep the current logo.
+        </p>
+
+        <div class="bm-upload-area" id="uploadArea">
+          <input type="file" name="logo" id="logoInput"
+            accept="image/png, image/jpeg" onchange="previewLogo(event)"/>
+          <i class="fa-solid fa-cloud-arrow-up"></i>
+          <p id="uploadText"><span>Click to upload</span> or drag and drop</p>
+          <p class="bm-upload-sub">PNG or JPG — square format recommended</p>
+        </div>
+
+        <div class="bm-preview" id="logoPreviewWrap">
+          <img id="logoPreviewImg" src="" alt="Logo Preview"/>
+          <button type="button" class="bm-remove-btn" onclick="removeLogo()">
+            <i class="fa-solid fa-xmark"></i> Remove
+          </button>
+        </div>
+      </div>
+
+      <!-- BUTTONS -->
+      <div class="btn-row">
+        <button type="submit" class="btn-save">SAVE CHANGES</button>
+        <a href="BM_Dashboard.html" class="btn-cancel">Cancel</a>
+      </div>
+
+    </form>
+
+  </div>
+
+  
+
+</body>
+</html>
